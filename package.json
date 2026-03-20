@@ -1,0 +1,13 @@
+{
+	"name": "ven-app",
+	"version": "0.1.0",
+	"author": {
+		"name": "Tyler Gorton",
+		"email": "tjgorton23@icloud.com"
+	},
+	"private": true,
+	"workspaces": [
+		"apps/**",
+		"libs/**"
+	]
+}
