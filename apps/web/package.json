@@ -7,7 +7,7 @@
 		"#*": "./src/*"
 	},
 	"scripts": {
-		"dev": "vite dev --port 3000",
+		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
 		"test": "vitest run",
@@ -21,16 +21,18 @@
 		"@tanstack/react-router": "latest",
 		"@tanstack/react-router-devtools": "latest",
 		"@tanstack/react-router-ssr-query": "latest",
-		"@tanstack/react-start": "^1.168.14",
-		"@tanstack/router-plugin": "^1.132.0",
+		"@tanstack/react-start": "^1.168.18",
+		"@tanstack/router-plugin": "^1.168.13",
+		"@ven-app/core.api": "workspace:*",
 		"@ven-app/core.ui": "workspace:*",
+		"convex": "^1.39.1",
 		"lucide-react": "^0.545.0",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0",
 		"tailwindcss": "^4.1.18"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.4.5",
+		"@biomejs/biome": "2.5.0",
 		"@tailwindcss/typography": "^0.5.16",
 		"@tanstack/devtools-vite": "latest",
 		"@testing-library/dom": "^10.4.1",

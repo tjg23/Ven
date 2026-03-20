@@ -1,20 +1,32 @@
-import { createRouter as createTanStackRouter } from '@tanstack/react-router'
-import { routeTree } from './routeTree.gen'
+import { createRouter as createTanStackRouter } from "@tanstack/react-router";
+import { ConvexProvider, ConvexReactClient } from "convex/react";
+
+import { ThemeProvider } from "#chrome/ThemeProvider.tsx";
+import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
-  const router = createTanStackRouter({
-    routeTree,
+	const convex = new ConvexReactClient(
+		import.meta.env.VITE_CONVEX_URL as string,
+	);
 
-    scrollRestoration: true,
-    defaultPreload: 'intent',
-    defaultPreloadStaleTime: 0,
-  })
+	const router = createTanStackRouter({
+		routeTree,
 
-  return router
+		scrollRestoration: true,
+		defaultPreload: "intent",
+		defaultPreloadStaleTime: 0,
+
+		Wrap: ({ children }) => (
+			<ConvexProvider client={convex}>{children}</ConvexProvider>
+		),
+		InnerWrap: ({ children }) => <ThemeProvider>{children}</ThemeProvider>,
+	});
+
+	return router;
 }
 
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: ReturnType<typeof getRouter>
-  }
+declare module "@tanstack/react-router" {
+	interface Register {
+		router: ReturnType<typeof getRouter>;
+	}
 }

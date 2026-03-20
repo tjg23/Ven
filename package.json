@@ -9,5 +9,8 @@
 	"workspaces": [
 		"apps/**",
 		"libs/**"
-	]
+	],
+	"devDependencies": {
+		"@biomejs/biome": "2.5.0"
+	}
 }
