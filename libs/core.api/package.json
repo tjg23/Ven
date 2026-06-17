@@ -1,0 +1,27 @@
+{
+	"name": "@ven-app/core.api",
+	"version": "0.0.1",
+	"author": {
+		"name": "Tyler Gorton",
+		"email": "tjgorton23@icloud.com"
+	},
+	"type": "module",
+	"scripts": {
+		"dev": "bunx convex dev"
+	},
+	"imports": {
+		"#*": "./*"
+	},
+	"exports": {
+		".": {
+			"types": "./_generated/api.d.ts",
+			"default": "./_generated/api.js"
+		},
+		"./model": {
+			"types": "./_generated/dataModel.d.ts"
+		}
+	},
+	"peerDependencies": {
+		"convex": "^1.39.1"
+	}
+}
