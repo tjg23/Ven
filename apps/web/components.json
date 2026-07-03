@@ -1,6 +1,6 @@
 {
 	"$schema": "https://ui.shadcn.com/schema.json",
-	"style": "default",
+	"style": "new-york",
 	"rsc": false,
 	"tsx": true,
 	"tailwind": {
@@ -11,7 +11,7 @@
 		"prefix": ""
 	},
 	"aliases": {
-		"components": "#/components",
+		"components": "@ven-app/core.ui/blocks",
 		"ui": "@ven-app/core.ui/components",
 		"utils": "@ven-app/core.ui/functions/utils",
 		"lib": "@ven-app/core.ui/functions",

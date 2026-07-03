@@ -1,4 +1,5 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Navigate, Outlet } from "@tanstack/react-router";
+import { useConvexAuth } from "convex/react";
 
 import AppSidebar, {
 	SidebarInset,
@@ -6,8 +7,17 @@ import AppSidebar, {
 } from "#chrome/AppSidebar.tsx";
 
 export const Route = createFileRoute("/_app")({
-	component: AppLayout,
+	component: AuthGuard,
 });
+
+function AuthGuard() {
+	const { isLoading, isAuthenticated } = useConvexAuth();
+	return !isLoading && !isAuthenticated ? (
+		<Navigate to="/auth" search={{ mode: "login" }} replace />
+	) : (
+		<AppLayout />
+	);
+}
 
 function AppLayout() {
 	return (

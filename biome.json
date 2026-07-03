@@ -8,7 +8,7 @@
 	"files": {
 		"ignoreUnknown": true,
 		"includes": [
-			"apps/web",
+			"apps/web/**/*",
 			"libs/**/*",
 			"!**/src/routeTree.gen.ts",
 			"!!**/dist"

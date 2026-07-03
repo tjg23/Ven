@@ -26,6 +26,7 @@
 		"@tanstack/router-plugin": "^1.168.13",
 		"@ven-app/core.api": "workspace:*",
 		"@ven-app/core.ui": "workspace:*",
+		"arktype": "^2.2.2",
 		"better-auth": "~1.6.15",
 		"convex": "^1.39.1",
 		"lucide-react": "^0.545.0",

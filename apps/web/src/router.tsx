@@ -1,17 +1,20 @@
+import {
+	type AuthClient,
+	ConvexBetterAuthProvider,
+} from "@convex-dev/better-auth/react";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
-import { ConvexBetterAuthProvider } from "@convex-dev/better-auth/react";
 import { ConvexReactClient } from "convex/react";
 
+import { routeTree } from "#/routeTree.gen";
 import { ThemeProvider } from "#chrome/ThemeProvider.tsx";
 import { authClient } from "#lib/auth-client.ts";
-import { routeTree } from "#/routeTree.gen";
 
 export function getRouter() {
 	const convex = new ConvexReactClient(
 		import.meta.env.VITE_CONVEX_URL as string,
 		{
 			expectAuth: true,
-		}
+		},
 	);
 
 	const router = createTanStackRouter({
@@ -22,7 +25,10 @@ export function getRouter() {
 		defaultPreloadStaleTime: 0,
 
 		Wrap: ({ children }) => (
-			<ConvexBetterAuthProvider client={convex} authClient={authClient}>
+			<ConvexBetterAuthProvider
+				client={convex}
+				authClient={authClient as unknown as AuthClient}
+			>
 				{children}
 			</ConvexBetterAuthProvider>
 		),
