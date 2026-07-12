@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_app")({
 function AuthGuard() {
 	const { isLoading, isAuthenticated } = useConvexAuth();
 	return !isLoading && !isAuthenticated ? (
-		<Navigate to="/auth" search={{ mode: "login" }} replace />
+		<Navigate to="/sign-in" replace />
 	) : (
 		<AppLayout />
 	);

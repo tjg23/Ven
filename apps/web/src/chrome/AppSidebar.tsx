@@ -1,7 +1,12 @@
-import Avatar from "@ven-app/core.ui/avatar";
 import Sidebar from "@ven-app/core.ui/sidebar";
 
-export { SidebarInset, SidebarProvider, SidebarTrigger } from "@ven-app/core.ui/sidebar"
+import NavUser from "#chrome/NavUser.tsx";
+
+export {
+	SidebarInset,
+	SidebarProvider,
+	SidebarTrigger,
+} from "@ven-app/core.ui/sidebar";
 
 export default function AppSidebar() {
 	return (
@@ -12,9 +17,9 @@ export default function AppSidebar() {
 				</Sidebar.Group>
 			</Sidebar.Content>
 			<Sidebar.Footer>
-				<Avatar src="" alt="Profile" fallback="#" />
+				<NavUser />
 			</Sidebar.Footer>
 			<Sidebar.Rail />
 		</Sidebar>
-	)
+	);
 }

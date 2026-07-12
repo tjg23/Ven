@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Button } from "@ven-app/core.ui/button";
 import {
@@ -11,6 +11,21 @@ import {
 import { Input } from "@ven-app/core.ui/input";
 
 import { authClient } from "#lib/auth-client.ts";
+import { AuthFormCard } from "./route";
+
+export const Route = createFileRoute("/_auth/sign-up")({
+	component: () => (
+		<>
+			<AuthFormCard>
+				<SignUpForm />
+			</AuthFormCard>
+			<div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
+				By clicking continue, you agree to our <u>Terms of Service</u> and{" "}
+				<u>Privacy Policy</u>.
+			</div>
+		</>
+	),
+});
 
 const signUpWithCredentials = async (e: React.SubmitEvent<HTMLFormElement>) => {
 	e.preventDefault();
@@ -29,7 +44,7 @@ const signUpWithCredentials = async (e: React.SubmitEvent<HTMLFormElement>) => {
 	return result.data;
 };
 
-export function SignupForm({
+export function SignUpForm({
 	className,
 	...props
 }: React.ComponentProps<"form">) {
@@ -136,10 +151,7 @@ export function SignupForm({
 					</Button>
 				</Field>
 				<FieldDescription className="text-center">
-					Already have an account?{" "}
-					<Link from="/auth" search={{ mode: "login" }}>
-						Sign in
-					</Link>
+					Already have an account? <Link to="/sign-in">Sign in</Link>
 				</FieldDescription>
 			</FieldGroup>
 		</form>
