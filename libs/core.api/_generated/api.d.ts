@@ -8,8 +8,10 @@
  * @module
  */
 
+import type * as appleMusic from "../appleMusic.js";
 import type * as auth from "../auth.js";
 import type * as http from "../http.js";
+import type * as services from "../services.js";
 
 import type {
   ApiFromModules,
@@ -18,8 +20,10 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  appleMusic: typeof appleMusic;
   auth: typeof auth;
   http: typeof http;
+  services: typeof services;
 }>;
 
 /**

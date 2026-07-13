@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "convex/react";
+import { useAction, useMutation, useQuery } from "convex/react";
+import { useState } from "react";
 
 import { api } from "@ven-app/core.api";
 import Avatar from "@ven-app/core.ui/avatar";
@@ -10,7 +11,9 @@ import { Separator } from "@ven-app/core.ui/separator";
 import { Skeleton } from "@ven-app/core.ui/skeleton";
 
 import { userInitials } from "#chrome/NavUser.tsx";
+import { authClient } from "#lib/auth-client.ts";
 import { type MusicProvider, musicProviders } from "#lib/music-providers.tsx";
+import { authorizeAppleMusic, unauthorizeAppleMusic } from "#lib/musickit.ts";
 
 export const Route = createFileRoute("/_app/settings")({
 	component: SettingsPage,
@@ -70,6 +73,8 @@ function AccountSection() {
 }
 
 function LinkedServicesSection() {
+	const linked = useQuery(api.services.listLinked);
+
 	return (
 		<section className="flex flex-col gap-4">
 			<div>
@@ -82,7 +87,10 @@ function LinkedServicesSection() {
 				{musicProviders.map((provider, index) => (
 					<div key={provider.id}>
 						{index > 0 && <Separator />}
-						<LinkedServiceRow provider={provider} />
+						<LinkedServiceRow
+							provider={provider}
+							status={linked?.[provider.statusKey]}
+						/>
 					</div>
 				))}
 			</Card>
@@ -90,12 +98,62 @@ function LinkedServicesSection() {
 	);
 }
 
-function LinkedServiceRow({ provider }: { provider: MusicProvider }) {
-	// TODO: read link state from the backend once provider account linking lands
-	const isLinked = false;
+interface ProviderStatus {
+	configured: boolean;
+	linked: boolean;
+	linkedAt: number | null;
+}
 
-	const connect = () => {
-		// TODO: kick off the provider OAuth flow once the backend supports it
+function LinkedServiceRow({
+	provider,
+	status,
+}: {
+	provider: MusicProvider;
+	status: ProviderStatus | undefined;
+}) {
+	const [busy, setBusy] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+
+	const issueDeveloperToken = useAction(api.appleMusic.issueDeveloperToken);
+	const linkAppleMusic = useMutation(api.services.linkAppleMusic);
+	const unlinkAppleMusic = useMutation(api.services.unlinkAppleMusic);
+
+	const connect = async () => {
+		if (provider.id === "spotify") {
+			// Full-page redirect out to Spotify; better-auth's callback writes
+			// the account (and, via trigger, our connection row) and returns
+			// the browser here, where listLinked already reflects it.
+			await authClient.linkSocial({
+				provider: "spotify",
+				callbackURL: `${window.location.origin}/settings`,
+			});
+		} else {
+			const developerToken = await issueDeveloperToken();
+			const { musicUserToken, storefront } =
+				await authorizeAppleMusic(developerToken);
+			await linkAppleMusic({ musicUserToken, storefront });
+		}
+	};
+
+	const disconnect = async () => {
+		if (provider.id === "spotify") {
+			await authClient.unlinkAccount({ providerId: "spotify" });
+		} else {
+			await unlinkAppleMusic();
+			await unauthorizeAppleMusic();
+		}
+	};
+
+	const run = (task: () => Promise<void>) => async () => {
+		setBusy(true);
+		setError(null);
+		try {
+			await task();
+		} catch (err) {
+			setError(err instanceof Error ? err.message : "Something went wrong");
+		} finally {
+			setBusy(false);
+		}
 	};
 
 	return (
@@ -104,18 +162,29 @@ function LinkedServiceRow({ provider }: { provider: MusicProvider }) {
 			<div className="grid flex-1 gap-0.5 text-sm leading-tight">
 				<span className="flex items-center gap-2 font-medium">
 					{provider.name}
-					<Badge variant={isLinked ? "default" : "secondary"}>
-						{isLinked ? "Connected" : "Not connected"}
-					</Badge>
+					{status === undefined ? (
+						<Skeleton className="h-4 w-20 rounded-full" />
+					) : (
+						<Badge variant={status.linked ? "default" : "secondary"}>
+							{status.linked
+								? "Connected"
+								: status.configured
+									? "Not connected"
+									: "Setup required"}
+						</Badge>
+					)}
 				</span>
-				<span className="text-muted-foreground">{provider.description}</span>
+				<span className={error ? "text-destructive" : "text-muted-foreground"}>
+					{error ?? provider.description}
+				</span>
 			</div>
 			<Button
-				variant={isLinked ? "outline" : "default"}
+				variant={status?.linked ? "outline" : "default"}
 				size="sm"
-				onClick={connect}
+				disabled={busy || status === undefined || !status.configured}
+				onClick={run(status?.linked ? disconnect : connect)}
 			>
-				{isLinked ? "Disconnect" : "Connect"}
+				{busy ? "Working…" : status?.linked ? "Disconnect" : "Connect"}
 			</Button>
 		</div>
 	);

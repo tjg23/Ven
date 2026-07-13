@@ -2,16 +2,15 @@ import type * as React from "react";
 
 export type MusicProviderId = "spotify" | "apple-music";
 
+// Keys of api.services.listLinked's result / MusicConnections providers
+export type MusicProviderStatusKey = "spotify" | "appleMusic";
+
 export interface MusicProvider {
 	id: MusicProviderId;
+	statusKey: MusicProviderStatusKey;
 	name: string;
 	description: string;
 	icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-}
-
-export interface LinkedAccount {
-	providerId: MusicProviderId;
-	accountLabel?: string;
 }
 
 function SpotifyIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -33,12 +32,14 @@ function AppleMusicIcon(props: React.SVGProps<SVGSVGElement>) {
 export const musicProviders: MusicProvider[] = [
 	{
 		id: "spotify",
+		statusKey: "spotify",
 		name: "Spotify",
 		description: "Sync your Spotify library, playlists, and listening history.",
 		icon: SpotifyIcon,
 	},
 	{
 		id: "apple-music",
+		statusKey: "appleMusic",
 		name: "Apple Music",
 		description: "Sync your Apple Music library and playlists.",
 		icon: AppleMusicIcon,
