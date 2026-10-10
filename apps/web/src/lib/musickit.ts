@@ -1,7 +1,7 @@
 // Minimal MusicKit JS v3 wrapper. Apple Music has no OAuth flow: the
 // browser loads Apple's script, configures it with a server-signed
 // developer token, and authorize() opens Apple's popup and resolves to a
-// long-lived Music User Token that we persist in MusicConnections.
+// long-lived Music User Token.
 
 interface MusicKitInstance {
 	authorize(): Promise<string>;
@@ -51,20 +51,23 @@ function loadMusicKit(): Promise<MusicKitGlobal> {
 	return loader;
 }
 
-export async function authorizeAppleMusic(developerToken: string) {
+// The app as Apple's consent popup names it
+export interface App {
+	name: string;
+	build?: string;
+}
+
+export async function authorize(developerToken: string, app: App) {
 	const musicKit = await loadMusicKit();
-	const music = await musicKit.configure({
-		developerToken,
-		app: { name: "Ven", build: "0.1.0" },
-	});
+	const music = await musicKit.configure({ developerToken, app });
 	const musicUserToken = await music.authorize();
 	return { musicUserToken, storefront: music.storefrontId };
 }
 
-export async function unauthorizeAppleMusic() {
+export async function unauthorize() {
 	try {
 		await window.MusicKit?.getInstance()?.unauthorize();
 	} catch {
-		// Best effort — the server-side unlink is what matters.
+		// Best effort: forgetting the stored token is what matters.
 	}
 }

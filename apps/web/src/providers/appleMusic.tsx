@@ -1,24 +1,36 @@
+import { useAction, useMutation } from "convex/react";
 import type * as React from "react";
 
-export type MusicProviderId = "spotify" | "apple-music";
+import { api } from "@ven-app/core.api";
 
-// Keys of api.services.listLinked's result / MusicConnections providers
-export type MusicProviderStatusKey = "spotify" | "appleMusic";
+import * as musicKit from "#lib/musickit.ts";
+import type { Connection, Provider } from "#provider.ts";
 
-export interface MusicProvider {
-	id: MusicProviderId;
-	statusKey: MusicProviderStatusKey;
-	name: string;
-	description: string;
-	icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-}
+export default {
+	name: "Apple Music",
+	description: "Sync your Apple Music library and playlists.",
+	icon: AppleMusicIcon,
+	useConnection,
+} satisfies Provider;
 
-function SpotifyIcon(props: React.SVGProps<SVGSVGElement>) {
-	return (
-		<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-			<path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
-		</svg>
-	);
+// No OAuth: MusicKit JS, given a developer token we sign, asks the user
+// for access in a popup and returns a Music User Token to store.
+function useConnection(): Connection {
+	const { connection } = api.providers.appleMusic;
+	const developerToken = useAction(connection.developerToken);
+	const connect = useMutation(connection.connect);
+	const disconnect = useMutation(connection.disconnect);
+
+	return {
+		connect: async () => {
+			const token = await developerToken();
+			await connect(await musicKit.authorize(token, { name: "Ven" }));
+		},
+		disconnect: async () => {
+			await disconnect();
+			await musicKit.unauthorize();
+		},
+	};
 }
 
 function AppleMusicIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -28,20 +40,3 @@ function AppleMusicIcon(props: React.SVGProps<SVGSVGElement>) {
 		</svg>
 	);
 }
-
-export const musicProviders: MusicProvider[] = [
-	{
-		id: "spotify",
-		statusKey: "spotify",
-		name: "Spotify",
-		description: "Sync your Spotify library, playlists, and listening history.",
-		icon: SpotifyIcon,
-	},
-	{
-		id: "apple-music",
-		statusKey: "appleMusic",
-		name: "Apple Music",
-		description: "Sync your Apple Music library and playlists.",
-		icon: AppleMusicIcon,
-	},
-];

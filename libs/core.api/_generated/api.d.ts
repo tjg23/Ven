@@ -8,10 +8,15 @@
  * @module
  */
 
-import type * as appleMusic from "../appleMusic.js";
 import type * as auth from "../auth.js";
+import type * as connections from "../connections.js";
 import type * as http from "../http.js";
-import type * as services from "../services.js";
+import type * as provider from "../provider.js";
+import type * as providers from "../providers.js";
+import type * as providers_appleMusic_connection from "../providers/appleMusic/connection.js";
+import type * as providers_appleMusic_provider from "../providers/appleMusic/provider.js";
+import type * as providers_spotify_provider from "../providers/spotify/provider.js";
+import type * as viewer from "../viewer.js";
 
 import type {
   ApiFromModules,
@@ -20,10 +25,15 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  appleMusic: typeof appleMusic;
   auth: typeof auth;
+  connections: typeof connections;
   http: typeof http;
-  services: typeof services;
+  provider: typeof provider;
+  providers: typeof providers;
+  "providers/appleMusic/connection": typeof providers_appleMusic_connection;
+  "providers/appleMusic/provider": typeof providers_appleMusic_provider;
+  "providers/spotify/provider": typeof providers_spotify_provider;
+  viewer: typeof viewer;
 }>;
 
 /**

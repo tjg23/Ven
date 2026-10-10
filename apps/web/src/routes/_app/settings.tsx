@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useAction, useMutation, useQuery } from "convex/react";
+import { useQuery } from "convex/react";
 import { useState } from "react";
 
 import { api } from "@ven-app/core.api";
@@ -11,9 +11,8 @@ import { Separator } from "@ven-app/core.ui/separator";
 import { Skeleton } from "@ven-app/core.ui/skeleton";
 
 import { userInitials } from "#chrome/NavUser.tsx";
-import { authClient } from "#lib/auth-client.ts";
-import { type MusicProvider, musicProviders } from "#lib/music-providers.tsx";
-import { authorizeAppleMusic, unauthorizeAppleMusic } from "#lib/musickit.ts";
+import type { ConnectionStatus, Provider, ProviderId } from "#provider.ts";
+import { providers } from "#providers.ts";
 
 export const Route = createFileRoute("/_app/settings")({
 	component: SettingsPage,
@@ -30,7 +29,7 @@ function SettingsPage() {
 			</div>
 			<AccountSection />
 			<Separator />
-			<LinkedServicesSection />
+			<ConnectionsSection />
 		</div>
 	);
 }
@@ -72,24 +71,25 @@ function AccountSection() {
 	);
 }
 
-function LinkedServicesSection() {
-	const linked = useQuery(api.services.listLinked);
+function ConnectionsSection() {
+	const statuses = useQuery(api.connections.list);
+	const ids = Object.keys(providers) as ProviderId[];
 
 	return (
 		<section className="flex flex-col gap-4">
 			<div>
-				<h2 className="text-lg font-medium">Linked services</h2>
+				<h2 className="text-lg font-medium">Connections</h2>
 				<p className="text-muted-foreground text-sm">
 					Connect your music providers to bring your library into Ven.
 				</p>
 			</div>
 			<Card className="gap-0 py-2">
-				{musicProviders.map((provider, index) => (
-					<div key={provider.id}>
+				{ids.map((id, index) => (
+					<div key={id}>
 						{index > 0 && <Separator />}
-						<LinkedServiceRow
-							provider={provider}
-							status={linked?.[provider.statusKey]}
+						<ConnectionRow
+							provider={providers[id]}
+							status={statuses?.find((status) => status.provider === id)}
 						/>
 					</div>
 				))}
@@ -98,51 +98,18 @@ function LinkedServicesSection() {
 	);
 }
 
-interface ProviderStatus {
-	configured: boolean;
-	linked: boolean;
-	linkedAt: number | null;
-}
-
-function LinkedServiceRow({
+function ConnectionRow({
 	provider,
 	status,
 }: {
-	provider: MusicProvider;
-	status: ProviderStatus | undefined;
+	provider: Provider;
+	// undefined while loading
+	status: ConnectionStatus | undefined;
 }) {
+	const { connect, disconnect } = provider.useConnection();
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);
-
-	const issueDeveloperToken = useAction(api.appleMusic.issueDeveloperToken);
-	const linkAppleMusic = useMutation(api.services.linkAppleMusic);
-	const unlinkAppleMusic = useMutation(api.services.unlinkAppleMusic);
-
-	const connect = async () => {
-		if (provider.id === "spotify") {
-			// Full-page redirect out to Spotify; better-auth's callback writes
-			// the account (and, via trigger, our connection row) and returns
-			// the browser here, where listLinked already reflects it.
-			await authClient.linkSocial({
-				provider: "spotify",
-				callbackURL: `${window.location.origin}/settings`,
-			});
-		} else {
-			const developerToken = await issueDeveloperToken();
-			const { musicUserToken, storefront } =
-				await authorizeAppleMusic(developerToken);
-			await linkAppleMusic({ musicUserToken, storefront });
-		}
-	};
-
-	const disconnect = async () => {
-		if (provider.id === "spotify") {
-			await authClient.unlinkAccount({ providerId: "spotify" });
-		} else {
-			await unlinkAppleMusic();
-			await unauthorizeAppleMusic();
-		}
-	};
+	const isConnected = status?.connectedAt != null;
 
 	const run = (task: () => Promise<void>) => async () => {
 		setBusy(true);
@@ -165,8 +132,8 @@ function LinkedServiceRow({
 					{status === undefined ? (
 						<Skeleton className="h-4 w-20 rounded-full" />
 					) : (
-						<Badge variant={status.linked ? "default" : "secondary"}>
-							{status.linked
+						<Badge variant={isConnected ? "default" : "secondary"}>
+							{isConnected
 								? "Connected"
 								: status.configured
 									? "Not connected"
@@ -179,12 +146,12 @@ function LinkedServiceRow({
 				</span>
 			</div>
 			<Button
-				variant={status?.linked ? "outline" : "default"}
+				variant={isConnected ? "outline" : "default"}
 				size="sm"
 				disabled={busy || status === undefined || !status.configured}
-				onClick={run(status?.linked ? disconnect : connect)}
+				onClick={run(isConnected ? disconnect : connect)}
 			>
-				{busy ? "Working…" : status?.linked ? "Disconnect" : "Connect"}
+				{busy ? "Working…" : isConnected ? "Disconnect" : "Connect"}
 			</Button>
 		</div>
 	);
