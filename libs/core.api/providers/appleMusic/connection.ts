@@ -3,8 +3,8 @@ import { importPKCS8, SignJWT } from "jose";
 
 import type { MutationCtx } from "#_generated/server.js";
 import { action, mutation } from "#_generated/server.js";
-import { musicKitKey } from "#providers/appleMusic/provider.js";
-import { getViewer } from "#viewer.js";
+import { musicKitKey } from "#providers/appleMusic/provider.ts";
+import { getViewer } from "#viewer.ts";
 
 // An ES256 JWT signed with our MusicKit key, which MusicKit JS needs
 // before it can ask the user for access. Short-lived: the client gets a

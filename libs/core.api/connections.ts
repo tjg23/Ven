@@ -1,7 +1,7 @@
 import type { MutationCtx, QueryCtx } from "#_generated/server.js";
 import { query } from "#_generated/server.js";
-import { isOAuthProviderId, type ProviderId, providers } from "#providers.js";
-import { findViewer } from "#viewer.js";
+import { isOAuthProviderId, type ProviderId, providers } from "#providers.ts";
+import { findViewer } from "#viewer.ts";
 
 // Every provider's connection status for the signed-in user, in catalog
 // order.

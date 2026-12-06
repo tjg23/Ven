@@ -1,8 +1,8 @@
 import type { SocialProviders } from "better-auth/social-providers";
 
-import { isOAuth, type Provider } from "#provider.js";
-import appleMusic from "#providers/appleMusic/provider.js";
-import spotify from "#providers/spotify/provider.js";
+import { isOAuth, type Provider } from "#provider.ts";
+import appleMusic from "#providers/appleMusic/provider.ts";
+import spotify from "#providers/spotify/provider.ts";
 
 // Every music provider Ven can connect to. Adding one means declaring it
 // in providers/<id>/provider.ts and listing it here; the schema, auth config, triggers

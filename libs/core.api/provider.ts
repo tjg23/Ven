@@ -13,7 +13,7 @@ export interface Provider {
 	// settings UI shows "setup required" instead of a broken flow.
 	configured: () => boolean;
 	// Its MusicConnections row shape; build it with connection().
-	connection: Validator<ConnectionBase, "required", string>;
+	vConnection: Validator<ConnectionBase, "required", string>;
 }
 
 // A provider connected through better-auth's OAuth account linking. The
@@ -37,7 +37,7 @@ interface ConnectionBase {
 
 // A provider's MusicConnections row: the fields every connection shares,
 // its id as the discriminant, and whatever credentials it carries itself.
-export const connection = <
+export const vConnection = <
 	Id extends string,
 	Fields extends PropertyValidators,
 >(
@@ -62,7 +62,7 @@ export const oauth = <Id extends keyof SocialProviders>(
 		id,
 		configured: () => socialProvider() !== null,
 		socialProvider,
-		connection: connection(id, {
+		vConnection: vConnection(id, {
 			// better-auth account row id, for auth.api token calls
 			accountId: v.string(),
 			// the provider's own user id: stable external identity

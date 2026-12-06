@@ -9,9 +9,9 @@ import { betterAuth } from "better-auth/minimal";
 import { components, internal } from "#_generated/api.js";
 import type { DataModel } from "#_generated/dataModel.d.ts";
 import { query } from "#_generated/server.js";
-import authConfig from "#auth.config.js";
-import { triggers } from "#connections.js";
-import { oauthProviders, socialProviders } from "#providers.js";
+import authConfig from "#auth.config.ts";
+import { triggers } from "#connections.ts";
+import { oauthProviders, socialProviders } from "#providers.ts";
 
 const siteUrl = process.env.SITE_URL;
 if (!siteUrl) throw new Error("SITE_URL is not set");

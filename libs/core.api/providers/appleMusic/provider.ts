@@ -1,6 +1,6 @@
 import { v } from "convex/values";
 
-import { connection, type Provider } from "#provider.js";
+import { type Provider, vConnection } from "#provider.ts";
 
 // Apple Music has no OAuth flow. The browser runs MusicKit JS with a
 // developer token we sign, MusicKit's popup returns a Music User Token,
@@ -17,7 +17,7 @@ export const musicKitKey = () => {
 export default {
 	id: "appleMusic" as const,
 	configured: () => musicKitKey() !== null,
-	connection: connection("appleMusic", {
+	vConnection: vConnection("appleMusic", {
 		musicUserToken: v.string(),
 		storefront: v.optional(v.string()),
 	}),
