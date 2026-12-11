@@ -2,7 +2,7 @@ import type { SocialProviders } from "better-auth/social-providers";
 import { type PropertyValidators, type Validator, v } from "convex/values";
 
 // What a music provider is, as far as the platform is concerned. Each one
-// is declared in providers/ and listed in the catalog (providers.ts);
+// is declared in providers/ and listed in the registry (providers/_registry.ts);
 // schema, auth and connections all derive from that list.
 //
 // Anything read from env vars is a function: Convex loads these

@@ -1,4 +1,4 @@
-import { oauth } from "#provider.ts";
+import { oauth } from "#providers/_model.ts";
 
 export default oauth("spotify", () => {
 	const clientId = process.env.SPOTIFY_CLIENT_ID;

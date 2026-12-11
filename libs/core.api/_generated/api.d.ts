@@ -11,12 +11,11 @@
 import type * as auth from "../auth.js";
 import type * as connections from "../connections.js";
 import type * as http from "../http.js";
-import type * as provider from "../provider.js";
-import type * as providers from "../providers.js";
+import type * as providers__model from "../providers/_model.js";
+import type * as providers__registry from "../providers/_registry.js";
 import type * as providers_appleMusic_connection from "../providers/appleMusic/connection.js";
 import type * as providers_appleMusic_provider from "../providers/appleMusic/provider.js";
 import type * as providers_spotify_provider from "../providers/spotify/provider.js";
-import type * as viewer from "../viewer.js";
 
 import type {
   ApiFromModules,
@@ -28,12 +27,11 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   connections: typeof connections;
   http: typeof http;
-  provider: typeof provider;
-  providers: typeof providers;
+  "providers/_model": typeof providers__model;
+  "providers/_registry": typeof providers__registry;
   "providers/appleMusic/connection": typeof providers_appleMusic_connection;
   "providers/appleMusic/provider": typeof providers_appleMusic_provider;
   "providers/spotify/provider": typeof providers_spotify_provider;
-  viewer: typeof viewer;
 }>;
 
 /**

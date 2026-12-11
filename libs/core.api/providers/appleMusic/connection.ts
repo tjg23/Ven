@@ -3,8 +3,8 @@ import { importPKCS8, SignJWT } from "jose";
 
 import type { MutationCtx } from "#_generated/server.js";
 import { action, mutation } from "#_generated/server.js";
+import { authComponent } from "#auth.ts";
 import { musicKitKey } from "#providers/appleMusic/provider.ts";
-import { getViewer } from "#viewer.ts";
 
 // An ES256 JWT signed with our MusicKit key, which MusicKit JS needs
 // before it can ask the user for access. Short-lived: the client gets a
@@ -13,7 +13,7 @@ export const developerToken = action({
 	args: {},
 	handler: async (ctx) => {
 		// Apple rate-limits tokens per team, so only signed-in users get one.
-		await getViewer(ctx);
+		await authComponent.getAuthUser(ctx);
 		const key = musicKitKey();
 		if (!key) {
 			throw new Error(
@@ -40,14 +40,14 @@ export const connect = mutation({
 		storefront: v.optional(v.string()),
 	},
 	handler: async (ctx, credentials) => {
-		const viewer = await getViewer(ctx);
+		const user = await authComponent.getAuthUser(ctx);
 		const row = {
 			provider: "appleMusic" as const,
-			userId: viewer._id,
+			userId: user._id,
 			connectedAt: Date.now(),
 			...credentials,
 		};
-		const existing = await find(ctx, viewer._id);
+		const existing = await find(ctx, user._id);
 		if (existing) await ctx.db.replace(existing._id, row);
 		else await ctx.db.insert("MusicConnections", row);
 	},
@@ -56,8 +56,8 @@ export const connect = mutation({
 export const disconnect = mutation({
 	args: {},
 	handler: async (ctx) => {
-		const viewer = await getViewer(ctx);
-		const existing = await find(ctx, viewer._id);
+		const user = await authComponent.getAuthUser(ctx);
+		const existing = await find(ctx, user._id);
 		if (existing) await ctx.db.delete(existing._id);
 	},
 });

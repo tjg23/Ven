@@ -10,8 +10,8 @@ import { components, internal } from "#_generated/api.js";
 import type { DataModel } from "#_generated/dataModel.d.ts";
 import { query } from "#_generated/server.js";
 import authConfig from "#auth.config.ts";
-import { triggers } from "#connections.ts";
-import { oauthProviders, socialProviders } from "#providers.ts";
+import { triggers } from "#connections.schema.ts";
+import { oauthProviders, socialProviders } from "#providers/_registry.ts";
 
 const siteUrl = process.env.SITE_URL;
 if (!siteUrl) throw new Error("SITE_URL is not set");

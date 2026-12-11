@@ -1,6 +1,6 @@
 import type { SocialProviders } from "better-auth/social-providers";
 
-import { isOAuth, type Provider } from "#provider.ts";
+import { isOAuth, type Provider } from "#providers/_model.ts";
 import appleMusic from "#providers/appleMusic/provider.ts";
 import spotify from "#providers/spotify/provider.ts";
 
