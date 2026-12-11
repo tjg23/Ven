@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { useConvexAuth } from "convex/react";
 import type { ReactNode } from "react";
 
-import { Card, CardContent } from "@ven-app/core.ui/card";
+import Card from "@ven-app/core.ui/card";
 
 export const Route = createFileRoute("/_auth")({
 	component: AuthLayout,
@@ -28,7 +28,7 @@ function AuthLayout() {
 
 export const AuthFormCard = ({ children }: { children: ReactNode }) => (
 	<Card className="overflow-hidden p-0">
-		<CardContent className="grid p-0 md:grid-cols-2">
+		<Card.Content className="grid p-0 md:grid-cols-2">
 			{children}
 			<div className="bg-accent relative hidden md:block">
 				<img
@@ -37,6 +37,6 @@ export const AuthFormCard = ({ children }: { children: ReactNode }) => (
 					className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
 				/>
 			</div>
-		</CardContent>
+		</Card.Content>
 	</Card>
 );

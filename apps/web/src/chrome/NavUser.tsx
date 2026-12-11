@@ -3,20 +3,11 @@ import { useQuery } from "convex/react";
 import { ChevronsUpDownIcon, LogOutIcon, SettingsIcon } from "lucide-react";
 
 import { api } from "@ven-app/core.api";
-import Avatar from "@ven-app/core.ui/avatar";
+import { UserAvatar } from "@ven-app/core.ui/avatar";
 import DropdownMenu from "@ven-app/core.ui/dropdown-menu";
 import Sidebar from "@ven-app/core.ui/sidebar";
 
-import { authClient } from "#lib/auth-client.ts";
-
-export function userInitials(user: { name?: string; email: string }) {
-	const source = user.name?.trim() || user.email;
-	const parts = source.split(/[\s@._-]+/).filter(Boolean);
-	return parts
-		.slice(0, 2)
-		.map((part) => (part[0] as string).toUpperCase())
-		.join("");
-}
+import { authClient } from "#/lib/auth-client.ts";
 
 export default function NavUser() {
 	const user = useQuery(api.auth.getCurrentUser);
@@ -47,12 +38,7 @@ export default function NavUser() {
 							size="lg"
 							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 						>
-							<Avatar
-								className="h-8 w-8 rounded-lg text-xs"
-								src={user.image ?? undefined}
-								alt={user.name}
-								fallback={userInitials(user)}
-							/>
+							<UserAvatar user={user} className="h-8 w-8 rounded-lg text-xs" />
 							<div className="grid flex-1 text-left text-sm leading-tight">
 								<span className="truncate font-medium">{user.name}</span>
 								<span className="text-muted-foreground truncate text-xs">
@@ -70,12 +56,7 @@ export default function NavUser() {
 					>
 						<DropdownMenu.Label className="p-0 font-normal">
 							<div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-								<Avatar
-									className="h-8 w-8 rounded-lg text-xs"
-									src={user.image ?? undefined}
-									alt={user.name}
-									fallback={userInitials(user)}
-								/>
+								<UserAvatar user={user} className="h-8 w-8 rounded-lg text-xs" />
 								<div className="grid flex-1 text-left text-sm leading-tight">
 									<span className="truncate font-medium">{user.name}</span>
 									<span className="text-muted-foreground truncate text-xs">

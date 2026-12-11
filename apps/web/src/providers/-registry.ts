@@ -1,6 +1,6 @@
-import type { Provider, ProviderId } from "#provider.ts";
-import appleMusic from "#providers/appleMusic.tsx";
-import spotify from "#providers/spotify.tsx";
+import type { Provider, ProviderId } from "#/providers/-model.ts";
+import appleMusic from "#/providers/appleMusic.tsx";
+import spotify from "#/providers/spotify.tsx";
 
 // Every music provider the app presents, keyed by the backend's ids. A
 // provider added to the backend's catalog fails typecheck here until it

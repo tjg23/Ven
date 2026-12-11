@@ -3,7 +3,7 @@ import type * as React from "react";
 
 import type { api } from "@ven-app/core.api";
 
-import { authClient } from "#lib/auth-client.ts";
+import { authClient } from "#/lib/auth-client.ts";
 
 // How the app presents a music provider and connects to it. Each one is
 // declared in providers/<id>.tsx and listed in providers.ts, under the

@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Button } from "@ven-app/core.ui/button.tsx";
-import { Input } from "@ven-app/core.ui/input.tsx";
-import { Label } from "@ven-app/core.ui/label.tsx";
+import { Button } from "@ven-app/core.ui/button";
+import { Input } from "@ven-app/core.ui/input";
+import { Label } from "@ven-app/core.ui/label";
 
-import { authClient } from "#lib/auth-client.ts";
+import { authClient } from "#/lib/auth-client.ts";
 import { AuthFormCard } from "./route";
 
 export const Route = createFileRoute("/_auth/sign-in")({

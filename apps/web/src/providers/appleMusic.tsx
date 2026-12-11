@@ -3,8 +3,8 @@ import type * as React from "react";
 
 import { api } from "@ven-app/core.api";
 
-import * as musicKit from "#lib/musickit.ts";
-import type { Connection, Provider } from "#provider.ts";
+import * as musicKit from "#/lib/musickit.ts";
+import type { Connection, Provider } from "#/providers/-model.ts";
 
 export default {
 	name: "Apple Music",

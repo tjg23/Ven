@@ -10,7 +10,7 @@ import {
 } from "@ven-app/core.ui/field";
 import { Input } from "@ven-app/core.ui/input";
 
-import { authClient } from "#lib/auth-client.ts";
+import { authClient } from "#/lib/auth-client.ts";
 import { AuthFormCard } from "./route";
 
 export const Route = createFileRoute("/_auth/sign-up")({

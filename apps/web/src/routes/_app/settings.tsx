@@ -3,16 +3,15 @@ import { useQuery } from "convex/react";
 import { useState } from "react";
 
 import { api } from "@ven-app/core.api";
-import Avatar from "@ven-app/core.ui/avatar";
+import { UserAvatar } from "@ven-app/core.ui/avatar";
 import { Badge } from "@ven-app/core.ui/badge";
 import { Button } from "@ven-app/core.ui/button";
 import Card from "@ven-app/core.ui/card";
 import { Separator } from "@ven-app/core.ui/separator";
 import { Skeleton } from "@ven-app/core.ui/skeleton";
 
-import { userInitials } from "#chrome/NavUser.tsx";
-import type { ConnectionStatus, Provider, ProviderId } from "#provider.ts";
-import { providers } from "#providers.ts";
+import type { ConnectionStatus, Provider, ProviderId } from "#/providers/-model.ts";
+import { providers } from "#/providers/-registry.ts";
 
 export const Route = createFileRoute("/_app/settings")({
 	component: SettingsPage,
@@ -47,12 +46,7 @@ function AccountSection() {
 			</div>
 			{user ? (
 				<div className="flex items-center gap-4">
-					<Avatar
-						className="h-12 w-12"
-						src={user.image ?? undefined}
-						alt={user.name}
-						fallback={userInitials(user)}
-					/>
+					<UserAvatar user={user} className="h-12 w-12" />
 					<div className="grid text-sm leading-tight">
 						<span className="font-medium">{user.name}</span>
 						<span className="text-muted-foreground">{user.email}</span>

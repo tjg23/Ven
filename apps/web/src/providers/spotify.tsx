@@ -1,6 +1,6 @@
 import type * as React from "react";
 
-import { oauthConnection, type Provider } from "#provider.ts";
+import { oauthConnection, type Provider } from "#/providers/-model.ts";
 
 export default {
 	name: "Spotify",

@@ -5,9 +5,9 @@ import {
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { ConvexReactClient } from "convex/react";
 
+import { authClient } from "#/lib/auth-client.ts";
+import { ThemeProvider } from "#/lib/theme.tsx";
 import { routeTree } from "#/routeTree.gen";
-import { ThemeProvider } from "#chrome/ThemeProvider.tsx";
-import { authClient } from "#lib/auth-client.ts";
 
 export function getRouter() {
 	const convex = new ConvexReactClient(

@@ -12,8 +12,6 @@
 	"exports": {
 		"./styles.css": "./styles.css",
 		"./*": "./components/*.tsx",
-		"./*.tsx": "./components/*.tsx",
-		"./blocks/*": "./blocks/*.tsx",
 		"./components/*": "./components/*.tsx",
 		"./functions/*": "./functions/*.ts",
 		"./hooks/*": "./hooks/*.ts"
