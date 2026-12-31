@@ -4,7 +4,7 @@ import { useConvexAuth } from "convex/react";
 import AppSidebar, {
 	SidebarInset,
 	SidebarProvider,
-} from "#/chrome/AppSidebar.tsx";
+} from "./-chrome/AppSidebar.tsx";
 
 export const Route = createFileRoute("/_app")({
 	component: AuthGuard,

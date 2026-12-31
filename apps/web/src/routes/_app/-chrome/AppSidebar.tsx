@@ -1,6 +1,6 @@
 import Sidebar from "@ven-app/core.ui/sidebar";
 
-import NavUser from "#/chrome/NavUser.tsx";
+import NavUser from "./NavUser.tsx";
 
 export {
 	SidebarInset,
@@ -17,7 +17,11 @@ export default function AppSidebar() {
 				</Sidebar.Group>
 			</Sidebar.Content>
 			<Sidebar.Footer>
-				<NavUser />
+				<Sidebar.Menu>
+					<Sidebar.Menu.Item>
+						<NavUser />
+					</Sidebar.Menu.Item>
+				</Sidebar.Menu>
 			</Sidebar.Footer>
 			<Sidebar.Rail />
 		</Sidebar>

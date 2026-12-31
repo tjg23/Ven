@@ -3,7 +3,7 @@ import { useQuery } from "convex/react";
 import { useState } from "react";
 
 import { api } from "@ven-app/core.api";
-import { UserAvatar } from "@ven-app/core.ui/avatar";
+import { UserAvatar } from "@ven-app/core.ui/user";
 import { Badge } from "@ven-app/core.ui/badge";
 import { Button } from "@ven-app/core.ui/button";
 import Card from "@ven-app/core.ui/card";
